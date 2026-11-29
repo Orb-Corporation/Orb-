@@ -15,12 +15,15 @@ test('member completion is scoped to the imported module', () => {
 
 test('local declarations and built-ins are suggested', () => {
     const source = 'fn calculate(value: i64) -> i64 { total := value; return total; }\nfn main() { pri';
-    const labels = tools.completions(source, source.length).map(x => x.label);
+    const cursor = source.indexOf('pri', source.indexOf('fn main'));
+    const labels = tools.completions(source, cursor).map(x => x.label);
     assert.ok(labels.includes('calculate'));
     assert.ok(labels.includes('value'));
     assert.ok(labels.includes('total'));
     assert.ok(labels.includes('println'));
     assert.ok(labels.includes('print'));
+    const prefixLabels = tools.completions(source, source.length).map(x => x.label);
+    assert.deepEqual(prefixLabels, ['print', 'println']);
 });
 
 test('hover returns standard-library and local function information', () => {
