@@ -52,6 +52,9 @@ def main() -> int:
         first = commit_package(package, "pub fn answer() -> i64 { return 42; }\n")
 
         run(["init", "--name", "sample"], project)
+        for insecure_url in ("http://example.invalid/demo.git", "git://example.invalid/demo.git"):
+            rejected = run(["add", "insecure", insecure_url], project, expect=1)
+            assert "HTTPS/SSH" in rejected.stderr
         run(["add", "demo", str(package)], project)
         lock = json.loads((project / ".orb" / "lock.json").read_text(encoding="utf-8"))
         assert lock["dependencies"]["demo"]["commit"] == first
