@@ -15,7 +15,7 @@ const KEYWORDS = [
 const TYPES = ['i8','i16','i32','i64','u8','u16','u32','u64','f64','bool','str','never','error'];
 const BUILTINS = [
     ['print', 'print(...)', 'Write values to standard output.'],
-    ['println', 'println(...)', 'Write values followed by a newline.'],
+    ['println', 'println(...)', 'Write values to standard output followed by a newline.'],
     ['eprint', 'eprint(...)', 'Write values to standard error.'],
     ['eprintln', 'eprintln(...)', 'Write values followed by a newline to standard error.'],
     ['flush', 'flush()', 'Flush buffered standard output.'],
