@@ -93,7 +93,7 @@ def write_lock(data: dict) -> None:
 
 def valid_git_url(url: str) -> None:
     parsed = urlparse(url)
-    if parsed.scheme in ("https", "http", "ssh", "git") and parsed.netloc:
+    if parsed.scheme in ("https", "ssh") and parsed.netloc:
         return
     if url.startswith("git@") and ":" in url:
         return
